@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Jeu de Devinettes</title>
+    <link rel="stylesheet" th:href="@{/css/stylejoueur.css}">
+</head>
+<body>
+    <div class="container">
+        <h2 th:text="'Niveau ' + ${niveau}">Niveau 1</h2>
+
+        <!-- SECTION : AFFICHAGE DES RÉPONSES (NIVEAU FINI) -->
+        <div th:if="${afficherReponses}" class="reponses-container">
+            <h3 style="text-align: center; color: #2196F3;">Bravo ! Tu as terminé ce niveau !</h3>
+            
+            <div th:if="${devinetteActuelle > 0 and devinetteActuelle <= devinettes.size()}">
+                <div class="reponse-card">
+                    <div class="reponse-question" th:text="'Devinette n°' + ${devinetteActuelle}">Devinette n°1</div>
+                    
+                    <!-- CORRECTION : Utilisation directe des propriétés de l'objet Devinette -->
+                    <p><strong>Question :</strong> <span th:text="${devinettes.get(devinetteActuelle - 1).question}"></span></p>
+                    <p class="reponse-texte" style="color: green;"><strong>Réponse :</strong> <span th:text="${devinettes.get(devinetteActuelle - 1).reponse}"></span></p>
+                </div>
+            </div>
+            
+            <!-- Navigation entre les réponses -->
+            <div class="nav-reponses">
+                <a th:if="${devinetteActuelle > 1}" th:href="@{/joueur(niv=${niveau}, devinette=${devinetteActuelle - 1})}" class="btn-prev">← Précédent</a>
+                <span th:unless="${devinetteActuelle > 1}" class="btn-prev disabled">← Précédent</span>
+                
+                <span class="numero-devinette" th:text="${devinetteActuelle} + ' / ' + ${devinettes.size()}">1 / 10</span>
+                
+                <a th:if="${devinetteActuelle < devinettes.size()}" th:href="@{/joueur(niv=${niveau}, devinette=${devinetteActuelle + 1})}" class="btn-next">Suivant →</a>
+                <span th:unless="${devinetteActuelle < devinettes.size()}" class="btn-next disabled">Suivant →</span>
+            </div>
+        </div>
+
+        <!-- SECTION : MODE JEU (EN COURS) -->
+        <div th:unless="${afficherReponses}" class="level-card unlocked">
+            <div th:if="${dejaFini}" style="background-color: #e7f3ff; color: #0c5460; padding: 10px; border-radius: 5px; margin-bottom: 15px; font-size: 0.85em; border: 1px solid #bee5eb; text-align: left;">
+                Tu as déjà réussi ce niveau ! <br>
+                <strong>La réponse était :</strong> <span th:text="${reponseCorrecte}"></span>
+            </div>
+
+            <p style="color: #666; font-size: 0.9em; margin-bottom: 5px;" th:text="${titreDevinette}">Devinette n°1 de niveau 1</p>
+            
+            <div th:if="${param.error}" style="color: #dc3545; background-color: #f8d7da; padding: 10px; border-radius: 5px; margin-bottom: 15px; font-size: 0.85em; border: 1px solid #f5c6cb;">
+                La réponse est incorrecte. Réessaie !
+            </div>
+
+            <p><strong th:text="${question}">Question ?</strong></p>
+            
+            <form th:action="@{/validerReponse}" method="POST">
+                <input type="hidden" name="niv" th:value="${niveau}">
+                <input type="text" name="reponseUser" placeholder="Réponse" required autocomplete="off" autofocus>
+                <br><br>
+                <button type="submit" class="btn btn-play">Valider</button>
+            </form>
+            
+            <br>
+            <a href="#indicePopup" class="btn" style="background: #ffc107;">💡 Besoin d'un indice ?</a>
+        </div>
+        
+        <!-- POPUP INDICE -->
+        <div id="indicePopup">
+            <a href="#" class="fermer-indice">x</a>
+            <p>Voici un indice visuel :</p>
+            <img th:src="@{'/images/' + ${indiceImg}}" alt="Indice">
+        </div>
+        
+        <br>
+        <a th:href="@{/accueil}" class="btn btn-logout">Retour</a>
+    </div>
+</body>
+</html>

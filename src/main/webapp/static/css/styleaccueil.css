@@ -1,0 +1,91 @@
+/* Fond violet identique à la page de login */
+body {
+    background-color: #9C1F6E; 
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container { 
+    background-color: #ffffff; 
+    width: 95%; 
+    max-width: 600px; /* ÉLARGIE : passage de 500px à 600px */
+    padding: 5px 40px; /* MOINS LONGUE : padding vertical réduit à 10px */
+    border-radius: 12px; 
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2); 
+    text-align: center;
+}
+
+/* Titre très compact pour gagner de la hauteur */
+h1 {
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-size: 24px;
+}
+
+/* Boîte de stats plus fine et étalée */
+.stars { 
+    background: #f8f9fa; 
+    padding: 5px 15px; /* Hauteur réduite */
+    border-radius: 6px; 
+    margin-bottom: 10px;
+    border: 1px solid #eee;
+    font-size: 0.95em;
+    display: flex;
+    justify-content: space-around; /* Aligne le score et le niveau sur la même ligne */
+}
+
+/* Cartes de niveau plus larges et moins hautes */
+.level-card { 
+    border: 1px solid #eee; 
+    padding: 10px; 
+    margin: 10px 0; 
+    border-radius: 8px; 
+    font-size: 0.9em;
+}
+
+.level-card h3 {
+    margin: 2px 0;
+    font-size: 1.2em;
+}
+
+.level-card p {
+    margin: 2px 0;
+}
+
+/* Couleurs des états */
+.locked { background-color: #fff0f3; border-color: #f5c6cb; opacity: 0.8; }
+.unlocked { background-color: #f0fff4; border-color: #c3e6cb; }
+
+/* Boutons uniformisés */
+.btn { 
+    display: inline-block; 
+    padding: 8px 25px; /* Plus large pour suivre le style du container */
+    text-decoration: none; 
+    border-radius: 6px; 
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    font-size: 0.9em;
+}
+
+.btn-play { 
+    background-color: #d63384; 
+    color: white; 
+}
+
+.btn-logout { 
+    background-color: #6c757d; 
+    color: white; 
+    margin-top: 10px; 
+    margin-bottom: 10px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #eee;
+    margin: 10px 0;
+}

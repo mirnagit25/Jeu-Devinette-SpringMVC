@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8">
+		<link rel="stylesheet" th:href="@{/css/styleaccueil.css}">
+
+	</head>	
+	<body>
+		<div class="container">
+			<h1>Accueil</h1>
+			<h2>Jeu Devinettes</h2>
+			<h3>Bienvenue, <span th:text="${user.username}">Joueur</span> !</h3>
+			
+			<div class="stars">
+				<p><strong>Score total:</strong> <span th:text="${user.score}">0</span></p>
+				<p><strong>Niveau actuel :</strong> <span th:text="${user.niveau}">1</span></p>
+			</div>
+			
+			<hr>
+			
+			<!-- Niveau 1 -->
+			<div class="level-card unlocked">
+				<h3>Niveau 1 : Débutant </h3>
+				<a th:href="@{/joueur(niv=1)}" class="btn btn-play">Jouer au Niveau 1 </a>
+			</div>
+			
+			<!-- Niveau 2 -->
+			<div class="level-card" th:classappend="${user.score < 10} ? 'locked' : 'unlocked'">
+				<h3>Niveau 2 : Intermédiare</h3>
+				<div th:if="${user.score < 10}">
+					<p>	 Verrouillé (nécessite 10 points) </p>	
+				</div>
+				
+				<div th:if="${user.score>=10}">
+					<p>Débloqué ! </p>
+					<a th:href="@{/joueur(niv=2)}" class="btn btn-play">Jouer au Niveau 2</a>
+				</div>
+			</div>
+			
+			<!-- Niveau 3 -->
+			<div class="level-card" th:classappend="${user.score < 20} ? 'locked' : 'unlocked'">
+				<h3>Niveau 3 : Expert </h3>
+				<div th:if="${user.score < 20}">
+					<p> Verrouillé (nécessite 20 points)</p>
+				</div>
+				<div th:if="${user.score >= 20 }">
+					<p>Débloqué !</p> 
+					<a th:href="@{/joueur(niv=3)}" class="btn btn-play">Joueur au Niveau 3</a>
+				</div>
+			</div>
+			
+			<a th:href="@{/login}" class="btn btn-logout">Quitter et sauvegarder</a>
+		</div>				
+						
+							
+	</body>
+	</html>

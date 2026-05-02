@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/stylelogin.css}">
+</head>
+<body class="login-page"> <div class="login-container">
+	<h1>Inscription / Connexion</h1>
+        <h2>Jeu Devinettes</h2>
+
+		<!-- Affichage des erreurs de connexion/inscription -->
+        <div th:if="${erreur}" style="color: red; font-weight: bold;" th:text="${erreur}"></div>
+		
+		<!-- Message de succès après création de compte -->
+		<div th:if="${param.success}" style="color: green; margin-bottom: 10px;">
+		    Votre compte a été créé ! Vous pouvez maintenant vous connecter.
+		</div>
+        
+        <form th:action="@{/connexion}" th:object="${utilisateur}" method="POST">
+            <p>Nom d'utilisateur : <input type="text" th:field="*{username}" required/></p>
+            <p>Mot de passe : <input type="password" th:field="*{password}" required/></p>
+            
+            <div class="buttons">
+                <button type="submit" class="btn-connect">Se connecter</button>
+				
+				<!-- Bouton qui utilise une route différente -->
+                <button type="submit" th:formaction="@{/register}" class="btn-reg">S'inscrire</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

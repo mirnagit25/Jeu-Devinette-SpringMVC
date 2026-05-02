@@ -1,0 +1,58 @@
+/* On définit le fond de toute la page */
+body {
+    background-color: #9C1F6E; /* Un gris très clair et doux pour le fond */
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Le fameux "Pop-up" (ton formulaire) */
+.login-container {
+    background-color: #ffffff; /* Fond blanc pur pour le popup */
+    padding: 40px;
+    border-radius: 12px; /* Coins arrondis élégants */
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1); /* Ombre douce pour l'effet flottant */
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+}
+
+/* Style du titre à l'intérieur du popup */
+h1 {
+    color: #333;
+    margin-bottom: 25px;
+    font-size: 24px;
+}
+
+/* Pour que les champs de saisie soient plus jolis */
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+/* Style des boutons */
+button {
+    padding: 10px 20px;
+    margin: 10px 5px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.1s;
+}
+
+button[type="submit"]:first-of-type {
+    background-color: #d63384; /* Le rose pour "Se connecter" */
+    color: white;
+}
+
+button[th\:formaction] {
+    background-color: #6c757d; /* Gris pour "S'inscrire" */
+    color: white;
+}
+}
